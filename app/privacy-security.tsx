@@ -89,7 +89,7 @@ export default function PrivacySecurity() {
               // device is signed out too — not just this one.
               await logout();
               setCurrentUser(null);
-              router.replace('/(auth)/login');
+              router.replace('/(tabs)/home');
             } catch (e) {
               Alert.alert(
                 tr('privacy.signOutAll'),

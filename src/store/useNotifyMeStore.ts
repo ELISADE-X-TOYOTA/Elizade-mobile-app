@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { isSignedIn } from '../auth/guest';
 import {
   fetchNotifyMeStatus,
   subscribeToNotifyMe,
@@ -38,6 +39,8 @@ export const useNotifyMeStore = create<NotifyMeState>((set) => {
     errors: {},
 
     load: async (vehicleId) => {
+      // Alerts belong to an account; a guest has none to look up.
+      if (!isSignedIn()) return;
       setLoading(vehicleId, true);
       try {
         const status = await fetchNotifyMeStatus(vehicleId);

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { DashboardSummaryDto } from '../api/dashboard';
 import { fetchDashboardSummary } from '../data/dashboardRepository';
+import { isSignedIn } from '../auth/guest';
 
 /**
  * Home-screen summary. Failures are non-fatal: the panel simply hides rather
@@ -11,6 +12,12 @@ export function useDashboard() {
   const [loading, setLoading] = useState(true);
 
   const load = useCallback(() => {
+    // A guest has no personal summary; asking would only earn a 401.
+    if (!isSignedIn()) {
+      setSummary(null);
+      setLoading(false);
+      return;
+    }
     setLoading(true);
     fetchDashboardSummary()
       .then(setSummary)

@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { OVERLAY_CHIP, OVERLAY_CHIP_INK, solid } from '../theme/colors';
 import { CATEGORY_META, Vehicle, vehicleTitle } from '../domain/types';
 import { useWatchlistStore } from '../store/useWatchlistStore';
+import { requireAccount } from '../auth/guest';
 import { radius, spacing } from '../theme/spacing';
 import { useTheme } from '../theme/useTheme';
 import { CompareButton } from './CompareButton';
@@ -25,7 +26,9 @@ function CarCardBase({ vehicle, onPress, wide, width }: Props) {
   const isFav = useWatchlistStore((s) => s.items.some((i) => i.model === vehicle.model));
   const toggleVehicle = useWatchlistStore((s) => s.toggleVehicle);
   const onToggleFav = useCallback(() => {
-    toggleVehicle(vehicle).catch(() => {});
+    requireAccount('watchlist', () => {
+      toggleVehicle(vehicle).catch(() => {});
+    });
   }, [toggleVehicle, vehicle]);
   const meta = CATEGORY_META[vehicle.category];
 

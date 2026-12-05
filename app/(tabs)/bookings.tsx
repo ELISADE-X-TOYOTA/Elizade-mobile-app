@@ -3,6 +3,8 @@ import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { Alert, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import { useIsGuest } from '../../src/auth/guest';
+import { SignInPrompt } from '../../src/components/SignInPrompt';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Skeleton } from '../../src/components/Skeleton';
 import { Txt } from '../../src/components/Txt';
@@ -54,7 +56,27 @@ const OPEN_LABEL_KEY: Record<BookingKind, string> = {
  * merged now, each row labelled with its kind and routed to the tracker that
  * belongs to it.
  */
-export default function Bookings() {
+/*
+  Account-only tab. A guest sees what signing in unlocks instead of an empty
+  list or a stream of 401s — browsing stays open (App Review 5.1.1(v)).
+*/
+export default function BookingsTab() {
+  const { t: tr } = useTranslation();
+  const guest = useIsGuest();
+  if (guest) {
+    return (
+      <SignInPrompt
+        icon="calendar"
+        heading={tr('nav.bookings')}
+        title={tr('guest.tabs.bookings.title')}
+        body={tr('guest.tabs.bookings.body')}
+      />
+    );
+  }
+  return <Bookings />;
+}
+
+function Bookings() {
   const t = useTheme();
   const { t: tr } = useTranslation();
   const insets = useSafeAreaInsets();

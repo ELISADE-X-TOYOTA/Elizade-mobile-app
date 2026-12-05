@@ -3,6 +3,8 @@ import { router, useFocusEffect } from 'expo-router';
 import { useCallback } from 'react';
 import { Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import { requireAccount, useIsGuest } from '../../src/auth/guest';
+import { SignInPrompt } from '../../src/components/SignInPrompt';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Skeleton } from '../../src/components/Skeleton';
 import { Txt } from '../../src/components/Txt';
@@ -24,6 +26,9 @@ export default function Support() {
   const { t: tr } = useTranslation();
   const insets = useSafeAreaInsets();
   const { tickets, loading, error, reload } = useTickets();
+  // Calling, WhatsApp, email and the official socials need no account; only
+  // tickets do, so a guest keeps the tab and loses just that section.
+  const guest = useIsGuest();
 
   useFocusEffect(useCallback(() => { reload(); }, [reload]));
 
@@ -31,7 +36,7 @@ export default function Support() {
     <View style={{ flex: 1, backgroundColor: 'transparent', paddingTop: insets.top }}>
       <View style={[styles.headerRow, { paddingHorizontal: spacing.screenH }]}>
         <Txt variant="headlineMedium" style={{ flex: 1 }}>{tr('support.title')}</Txt>
-        <Pressable onPress={() => router.push('/new-ticket')} style={[styles.newBtn, { backgroundColor: solid(t.colors.accent) }]}>
+        <Pressable onPress={() => requireAccount('ticket', () => router.push('/new-ticket'))} style={[styles.newBtn, { backgroundColor: solid(t.colors.accent) }]}>
           <Ionicons name="add" size={20} color={t.colors.onAccent} />
           <Txt variant="titleSmall" color={t.colors.onAccent} style={{ marginLeft: 4 }}>{tr('common.new')}</Txt>
         </Pressable>
@@ -72,7 +77,14 @@ export default function Support() {
 
         <Txt variant="titleLarge" style={{ marginTop: spacing.md }}>{tr('support.yourTickets')}</Txt>
 
-        {loading ? (
+        {guest ? (
+          <SignInPrompt
+            inline
+            icon="chatbubbles"
+            title={tr('guest.tabs.support.title')}
+            body={tr('guest.tabs.support.body')}
+          />
+        ) : loading ? (
           [0, 1, 2].map((i) => <Skeleton key={i} height={92} radius={radius.lg} />)
         ) : error ? (
           <Txt tone="secondary">{tr('support.loadTicketsError', { message: error })}</Txt>

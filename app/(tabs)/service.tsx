@@ -4,6 +4,8 @@ import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import { useIsGuest } from '../../src/auth/guest';
+import { SignInPrompt } from '../../src/components/SignInPrompt';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Skeleton } from '../../src/components/Skeleton';
 import { ServiceAppointmentActions } from '../../src/components/ServiceAppointmentActions';
@@ -27,7 +29,27 @@ const TABS = ['Upcoming', 'Active', 'History'] as const;
 const UPCOMING: AppointmentStatus[] = ['requested', 'confirmed'];
 const ACTIVE: AppointmentStatus[] = ['in_progress', 'awaiting_approval'];
 
-export default function Service() {
+/*
+  Account-only tab. A guest sees what signing in unlocks instead of an empty
+  list or a stream of 401s — browsing stays open (App Review 5.1.1(v)).
+*/
+export default function ServiceTab() {
+  const { t: tr } = useTranslation();
+  const guest = useIsGuest();
+  if (guest) {
+    return (
+      <SignInPrompt
+        icon="construct"
+        heading={tr('nav.service')}
+        title={tr('guest.tabs.service.title')}
+        body={tr('guest.tabs.service.body')}
+      />
+    );
+  }
+  return <Service />;
+}
+
+function Service() {
   const t = useTheme();
   const { t: tr } = useTranslation();
   const insets = useSafeAreaInsets();

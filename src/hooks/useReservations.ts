@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { listReservations, Reservation } from '../data/salesRepository';
+import { isSignedIn } from '../auth/guest';
 
 /** The customer's reservations, with a `reload` for screens that need it fresh. */
 export function useReservations() {
@@ -8,6 +9,12 @@ export function useReservations() {
   const [error, setError] = useState<string>();
 
   const load = useCallback(() => {
+    if (!isSignedIn()) {
+      setReservations([]);
+      setError(undefined);
+      setLoading(false);
+      return;
+    }
     setLoading(true);
     setError(undefined);
     listReservations()

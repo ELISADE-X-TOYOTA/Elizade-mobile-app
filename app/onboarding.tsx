@@ -54,14 +54,16 @@ export default function Onboarding() {
     setPage(Math.round(e.nativeEvent.contentOffset.x / width));
 
   const next = () => {
-    if (isLast) router.replace('/(auth)/register');
+    // Straight into the showroom. An account is asked for only when the
+    // customer does something that needs one (App Review 5.1.1(v)).
+    if (isLast) router.replace('/(tabs)/home');
     else ref.current?.scrollTo({ x: width * (page + 1), animated: true });
   };
 
   return (
     <View style={{ flex: 1, backgroundColor: 'transparent', paddingTop: insets.top }}>
       <Pressable
-        onPress={() => router.replace('/(auth)/login')}
+        onPress={() => router.replace('/(tabs)/home')}
         style={{ alignSelf: 'flex-end', padding: spacing.md }}
       >
         <Txt variant="titleSmall" tone="secondary">{tr('common.skip')}</Txt>
@@ -108,18 +110,21 @@ export default function Onboarding() {
         </View>
         <View style={{ height: spacing.xl }} />
         <PrimaryButton
-          label={isLast ? 'Create Account' : 'Get Started'}
-          icon={isLast ? 'person-add' : undefined}
+          label={isLast ? tr('guest.browse') : 'Get Started'}
+          icon={isLast ? 'car-sport' : undefined}
           variant="accent"
           onPress={next}
         />
         {isLast ? (
-          <Pressable onPress={() => router.replace('/(auth)/login')} style={{ marginTop: spacing.sm, alignItems: 'center' }}>
-            <Txt tone="secondary">
-              {tr('auth.haveAccount')}{'  '}
-              <Txt variant="titleSmall" color={t.colors.primary}>{tr('auth.login')}</Txt>
-            </Txt>
-          </Pressable>
+          <View style={styles.authLinks}>
+            <Pressable onPress={() => router.push('/(auth)/login')} hitSlop={8} accessibilityRole="button">
+              <Txt variant="titleSmall" color={t.colors.primary}>{tr('guest.signIn')}</Txt>
+            </Pressable>
+            <Txt tone="tertiary">·</Txt>
+            <Pressable onPress={() => router.push('/(auth)/register')} hitSlop={8} accessibilityRole="button">
+              <Txt variant="titleSmall" color={t.colors.primary}>{tr('guest.createAccount')}</Txt>
+            </Pressable>
+          </View>
         ) : (
           <View style={{ height: 44 }} />
         )}
@@ -149,6 +154,14 @@ const styles = StyleSheet.create({
     height: 56,
     borderRadius: 28,
     backgroundColor: 'rgba(0,0,0,0.10)',
+  },
+  authLinks: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 14,
+    minHeight: 44,
+    marginTop: spacing.sm,
   },
   dots: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 },
   dot: { height: 8, borderRadius: 4 },

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { isSignedIn } from '../auth/guest';
 import {
   fetchNotifications,
   markAllNotificationsRead,
@@ -40,6 +41,11 @@ export function useNotifications() {
   const markLocalRead = useStore((s) => s.markLocalNotificationRead);
 
   const load = useCallback(() => {
+    if (!isSignedIn()) {
+      setItems([]);
+      setLoading(false);
+      return;
+    }
     setLoading(true);
     fetchNotifications()
       .then(setItems)

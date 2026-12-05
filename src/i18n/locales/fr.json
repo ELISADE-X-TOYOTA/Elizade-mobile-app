@@ -594,6 +594,42 @@
     "doneBody": "Votre compte Elizade Connect a été supprimé. Merci de nous avoir fait confiance.",
     "failed": "Impossible de supprimer votre compte. Veuillez réessayer."
   },
+  "guest": {
+    "welcome": "Bienvenue chez Elizade",
+    "signIn": "Se connecter",
+    "createAccount": "Créer un compte",
+    "browse": "Commencer à explorer",
+    "browseWithout": "Explorer sans compte",
+    "notNow": "Plus tard",
+    "promptTitle": "Connectez-vous pour continuer",
+    "reasons": {
+      "testDrive": "Vous avez besoin d'un compte Elizade pour réserver un essai.",
+      "reserve": "Vous avez besoin d'un compte Elizade pour réserver ce véhicule.",
+      "watchlist": "Connectez-vous pour enregistrer des voitures dans vos favoris.",
+      "alerts": "Connectez-vous pour être averti quand ce véhicule sera disponible.",
+      "quote": "Vous avez besoin d'un compte Elizade pour demander un devis.",
+      "tradeIn": "Vous avez besoin d'un compte Elizade pour demander une estimation de reprise.",
+      "ticket": "Vous avez besoin d'un compte Elizade pour ouvrir une demande d'assistance."
+    },
+    "tabs": {
+      "bookings": {
+        "title": "Vos réservations",
+        "body": "Connectez-vous pour voir et gérer vos essais et vos rendez-vous d'entretien."
+      },
+      "service": {
+        "title": "Entretien de votre véhicule",
+        "body": "Connectez-vous pour réserver un entretien, consulter votre historique et suivre vos véhicules."
+      },
+      "profile": {
+        "title": "Votre compte Elizade",
+        "body": "Connectez-vous pour gérer votre profil, vos véhicules, votre garantie et vos voitures enregistrées."
+      },
+      "support": {
+        "title": "Vos demandes d'assistance",
+        "body": "Connectez-vous pour ouvrir une demande et suivre son avancement. Vous pouvez appeler, écrire sur WhatsApp ou envoyer un e-mail à Elizade sans compte."
+      }
+    }
+  },
   "reservations": {
     "title": "Mes réservations",
     "subtitle": "Véhicules réservés pour vous.",

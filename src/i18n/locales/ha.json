@@ -594,6 +594,42 @@
     "doneBody": "An goge asusunka na Elizade Connect. Mun gode da kasancewa tare da mu.",
     "failed": "Ba a iya goge asusunka ba. Da fatan za a sake gwadawa."
   },
+  "guest": {
+    "welcome": "Barka da zuwa Elizade",
+    "signIn": "Shiga",
+    "createAccount": "Ƙirƙiri asusu",
+    "browse": "Fara dubawa",
+    "browseWithout": "Duba ba tare da asusu ba",
+    "notNow": "Ba yanzu ba",
+    "promptTitle": "Shiga don ci gaba",
+    "reasons": {
+      "testDrive": "Kana buƙatar asusun Elizade don yin ajiyar gwajin tuƙi.",
+      "reserve": "Kana buƙatar asusun Elizade don ajiye wannan mota.",
+      "watchlist": "Shiga don adana motoci a jerin abubuwan da kake so.",
+      "alerts": "Shiga don samun sanarwa idan wannan mota ta samu.",
+      "quote": "Kana buƙatar asusun Elizade don neman ƙiyasin farashi.",
+      "tradeIn": "Kana buƙatar asusun Elizade don neman kimar musayar mota.",
+      "ticket": "Kana buƙatar asusun Elizade don buɗe buƙatar tallafi."
+    },
+    "tabs": {
+      "bookings": {
+        "title": "Ajiyar ka",
+        "body": "Shiga don gani da sarrafa gwajin tuƙi da alƙawuran gyaran mota."
+      },
+      "service": {
+        "title": "Gyaran motarka",
+        "body": "Shiga don yin ajiyar gyara, ganin tarihin gyara da bin diddigin motocinka."
+      },
+      "profile": {
+        "title": "Asusunka na Elizade",
+        "body": "Shiga don sarrafa bayananka, motocinka, garanti da motocin da ka adana."
+      },
+      "support": {
+        "title": "Buƙatun tallafinka",
+        "body": "Shiga don buɗe buƙatar tallafi da bin ci gabanta. Za ka iya kira, WhatsApp ko aika imel zuwa Elizade ba tare da asusu ba."
+      }
+    }
+  },
   "reservations": {
     "title": "Ajiyena",
     "subtitle": "Motocin da aka ajiye maka.",

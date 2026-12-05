@@ -594,6 +594,42 @@
     "doneBody": "A ti pa àkọọ́lẹ̀ Elizade Connect rẹ rẹ́. A dúpẹ́ pé o wà pẹ̀lú wa.",
     "failed": "A kò lè pa àkọọ́lẹ̀ rẹ rẹ́. Jọ̀wọ́ gbìyànjú lẹ́ẹ̀kan sí i."
   },
+  "guest": {
+    "welcome": "Ẹ kú àbọ̀ sí Elizade",
+    "signIn": "Wọlé",
+    "createAccount": "Ṣẹ̀dá àkáǹtì",
+    "browse": "Bẹ̀rẹ̀ sí wò",
+    "browseWithout": "Wò láìní àkáǹtì",
+    "notNow": "Kì í ṣe báyìí",
+    "promptTitle": "Wọlé láti tẹ̀síwájú",
+    "reasons": {
+      "testDrive": "O nílò àkáǹtì Elizade láti ṣe ìfipamọ́ ìdánwò wíwakọ̀.",
+      "reserve": "O nílò àkáǹtì Elizade láti fi ọkọ̀ yìí pamọ́.",
+      "watchlist": "Wọlé láti fi àwọn ọkọ̀ pamọ́ sí àkójọ rẹ.",
+      "alerts": "Wọlé láti gba ìfitónilétí nígbà tí ọkọ̀ yìí bá wà.",
+      "quote": "O nílò àkáǹtì Elizade láti béèrè fún iye owó.",
+      "tradeIn": "O nílò àkáǹtì Elizade láti béèrè fún ìdíyelé pàṣípààrọ̀ ọkọ̀.",
+      "ticket": "O nílò àkáǹtì Elizade láti ṣí ìbéèrè ìrànlọ́wọ́."
+    },
+    "tabs": {
+      "bookings": {
+        "title": "Àwọn ìfipamọ́ rẹ",
+        "body": "Wọlé láti rí àti ṣàkóso àwọn ìdánwò wíwakọ̀ àti ìpàdé àtúnṣe rẹ."
+      },
+      "service": {
+        "title": "Àtúnṣe ọkọ̀ rẹ",
+        "body": "Wọlé láti ṣe ìfipamọ́ àtúnṣe, wo ìtàn àtúnṣe rẹ àti tọpinpin àwọn ọkọ̀ rẹ."
+      },
+      "profile": {
+        "title": "Àkáǹtì Elizade rẹ",
+        "body": "Wọlé láti ṣàkóso profaili rẹ, àwọn ọkọ̀ rẹ, ìdánilójú àti àwọn ọkọ̀ tí o fi pamọ́."
+      },
+      "support": {
+        "title": "Àwọn ìbéèrè ìrànlọ́wọ́ rẹ",
+        "body": "Wọlé láti ṣí ìbéèrè ìrànlọ́wọ́ àti tẹ̀lé ìlọsíwájú rẹ̀. O lè pe Elizade, kọ sí wọn lórí WhatsApp tàbí fi ímeèlì ránṣẹ́ láìní àkáǹtì."
+      }
+    }
+  },
   "reservations": {
     "title": "Àwọn ìpamọ́ mi",
     "subtitle": "Àwọn ọkọ̀ tí a pamọ́ fún ọ.",

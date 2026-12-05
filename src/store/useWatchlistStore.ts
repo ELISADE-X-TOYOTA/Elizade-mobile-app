@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { isSignedIn } from '../auth/guest';
 import { ApiError } from '../api/client';
 import {
   addWatchlistItem,
@@ -41,6 +42,10 @@ export const useWatchlistStore = create<WatchlistState>((set, get) => ({
   error: undefined,
 
   load: async () => {
+    if (!isSignedIn()) {
+      set({ items: [], loading: false, error: undefined });
+      return;
+    }
     set({ loading: true, error: undefined });
     try {
       const items = await listWatchlist();

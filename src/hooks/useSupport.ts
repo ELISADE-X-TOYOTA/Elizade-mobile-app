@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { fetchTicket, fetchTickets } from '../data/supportRepository';
 import { SupportTicket, TicketMessage } from '../domain/types';
+import { isSignedIn } from '../auth/guest';
 
 export function useTickets() {
   const [tickets, setTickets] = useState<SupportTicket[]>([]);
@@ -8,6 +9,12 @@ export function useTickets() {
   const [error, setError] = useState<string>();
 
   const load = useCallback(() => {
+    if (!isSignedIn()) {
+      setTickets([]);
+      setError(undefined);
+      setLoading(false);
+      return;
+    }
     setLoading(true);
     setError(undefined);
     fetchTickets()

@@ -106,6 +106,15 @@ export default function Login() {
             <Txt variant="titleSmall" color={t.colors.accentText}>{tr('auth.signUp')}</Txt>
           </Txt>
         </Pressable>
+
+        {/* Browsing never needs an account (App Review 5.1.1(v)). */}
+        <Pressable
+          onPress={() => (router.canGoBack() ? router.back() : router.replace('/(tabs)/home'))}
+          accessibilityRole="button"
+          style={{ marginTop: spacing.lg, alignItems: 'center', paddingVertical: spacing.sm }}
+        >
+          <Txt variant="titleSmall" tone="secondary">{tr('guest.browseWithout')}</Txt>
+        </Pressable>
       </AuthScaffold>
 
       <SendingOverlay visible={sending} email={email} />

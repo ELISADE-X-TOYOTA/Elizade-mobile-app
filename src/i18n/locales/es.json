@@ -594,6 +594,42 @@
     "doneBody": "Tu cuenta de Elizade Connect se ha eliminado. Gracias por haber estado con nosotros.",
     "failed": "No se pudo eliminar tu cuenta. Inténtalo de nuevo."
   },
+  "guest": {
+    "welcome": "Bienvenido a Elizade",
+    "signIn": "Iniciar sesión",
+    "createAccount": "Crear cuenta",
+    "browse": "Empezar a explorar",
+    "browseWithout": "Explorar sin cuenta",
+    "notNow": "Ahora no",
+    "promptTitle": "Inicia sesión para continuar",
+    "reasons": {
+      "testDrive": "Necesitas una cuenta de Elizade para reservar una prueba de manejo.",
+      "reserve": "Necesitas una cuenta de Elizade para reservar este vehículo.",
+      "watchlist": "Inicia sesión para guardar coches en tu lista.",
+      "alerts": "Inicia sesión para recibir un aviso cuando este vehículo esté disponible.",
+      "quote": "Necesitas una cuenta de Elizade para solicitar una cotización.",
+      "tradeIn": "Necesitas una cuenta de Elizade para solicitar una tasación de tu vehículo.",
+      "ticket": "Necesitas una cuenta de Elizade para abrir una solicitud de soporte."
+    },
+    "tabs": {
+      "bookings": {
+        "title": "Tus reservas",
+        "body": "Inicia sesión para ver y gestionar tus pruebas de manejo y citas de servicio."
+      },
+      "service": {
+        "title": "Servicio de tu vehículo",
+        "body": "Inicia sesión para reservar un servicio, ver tu historial y seguir tus vehículos."
+      },
+      "profile": {
+        "title": "Tu cuenta de Elizade",
+        "body": "Inicia sesión para gestionar tu perfil, vehículos, garantía y coches guardados."
+      },
+      "support": {
+        "title": "Tus solicitudes de soporte",
+        "body": "Inicia sesión para abrir una solicitud y seguir su progreso. Puedes llamar, escribir por WhatsApp o enviar un correo a Elizade sin cuenta."
+      }
+    }
+  },
   "reservations": {
     "title": "Mis reservas",
     "subtitle": "Vehículos reservados para ti.",

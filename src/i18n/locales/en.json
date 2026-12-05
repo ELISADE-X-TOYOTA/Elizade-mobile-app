@@ -594,6 +594,42 @@
     "doneBody": "Your Elizade Connect account has been deleted. Thank you for being with us.",
     "failed": "Couldn't delete your account. Please try again."
   },
+  "guest": {
+    "welcome": "Welcome to Elizade",
+    "signIn": "Sign in",
+    "createAccount": "Create account",
+    "browse": "Start browsing",
+    "browseWithout": "Browse without an account",
+    "notNow": "Not now",
+    "promptTitle": "Sign in to continue",
+    "reasons": {
+      "testDrive": "You need an Elizade account to book a test drive.",
+      "reserve": "You need an Elizade account to reserve this vehicle.",
+      "watchlist": "Sign in to save cars to your watchlist.",
+      "alerts": "Sign in to get an alert when this vehicle becomes available.",
+      "quote": "You need an Elizade account to request a quote.",
+      "tradeIn": "You need an Elizade account to request a trade-in valuation.",
+      "ticket": "You need an Elizade account to open a support request."
+    },
+    "tabs": {
+      "bookings": {
+        "title": "Your bookings",
+        "body": "Sign in to see and manage your test drives and service appointments."
+      },
+      "service": {
+        "title": "Service your vehicle",
+        "body": "Sign in to book a service, see your service history and keep track of your vehicles."
+      },
+      "profile": {
+        "title": "Your Elizade account",
+        "body": "Sign in to manage your profile, vehicles, warranty and saved cars."
+      },
+      "support": {
+        "title": "Your support requests",
+        "body": "Sign in to open a support request and follow its progress. You can call, WhatsApp or email Elizade without an account."
+      }
+    }
+  },
   "reservations": {
     "title": "My Reservations",
     "subtitle": "Vehicles being held for you.",

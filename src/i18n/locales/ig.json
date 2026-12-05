@@ -594,6 +594,42 @@
     "doneBody": "E hichapụla akaụntụ Elizade Connect gị. Daalụ maka ịnọnyere anyị.",
     "failed": "Anyị enweghị ike ihichapụ akaụntụ gị. Biko nwaa ọzọ."
   },
+  "guest": {
+    "welcome": "Nnọọ na Elizade",
+    "signIn": "Banye",
+    "createAccount": "Mepụta akaụntụ",
+    "browse": "Malite ịlele",
+    "browseWithout": "Lelee na-enweghị akaụntụ",
+    "notNow": "Ọ bụghị ugbu a",
+    "promptTitle": "Banye ka ị gaa n'ihu",
+    "reasons": {
+      "testDrive": "Ị chọrọ akaụntụ Elizade iji debe nnwale ịnya ụgbọ ala.",
+      "reserve": "Ị chọrọ akaụntụ Elizade iji debe ụgbọ ala a.",
+      "watchlist": "Banye ka ị chekwaa ụgbọ ala na ndepụta gị.",
+      "alerts": "Banye ka ị nata ọkwa mgbe ụgbọ ala a dị.",
+      "quote": "Ị chọrọ akaụntụ Elizade iji rịọ maka ọnụahịa.",
+      "tradeIn": "Ị chọrọ akaụntụ Elizade iji rịọ ka e nyochaa ụgbọ ala gị maka mgbanwe.",
+      "ticket": "Ị chọrọ akaụntụ Elizade iji mepee arịrịọ nkwado."
+    },
+    "tabs": {
+      "bookings": {
+        "title": "Ndokwa gị",
+        "body": "Banye ka ị hụ ma jikwaa nnwale ịnya ụgbọ ala na oge ndozi gị."
+      },
+      "service": {
+        "title": "Ndozi ụgbọ ala gị",
+        "body": "Banye ka ị debe ndozi, hụ akụkọ ndozi gị ma soro ụgbọ ala gị."
+      },
+      "profile": {
+        "title": "Akaụntụ Elizade gị",
+        "body": "Banye ka ị jikwaa profaịlụ gị, ụgbọ ala gị, akwụkwọ nkwa na ụgbọ ala ị chekwara."
+      },
+      "support": {
+        "title": "Arịrịọ nkwado gị",
+        "body": "Banye ka ị mepee arịrịọ nkwado ma soro ọganihu ya. Ị nwere ike ịkpọ Elizade, zitere ha ozi na WhatsApp ma ọ bụ email na-enweghị akaụntụ."
+      }
+    }
+  },
   "reservations": {
     "title": "Ndebe m",
     "subtitle": "Ụgbọ e debere maka gị.",

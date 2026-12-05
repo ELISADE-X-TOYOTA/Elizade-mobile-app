@@ -15,6 +15,7 @@ import { useWatchlistStore } from '../../src/store/useWatchlistStore';
 import { radius, spacing } from '../../src/theme/spacing';
 import { useTheme } from '../../src/theme/useTheme';
 import { useTranslation } from 'react-i18next';
+import { SignInPrompt } from '../../src/components/SignInPrompt';
 import i18n, { findLanguage } from '../../src/i18n';
 import { solid, tint } from '../../src/theme/colors';
 
@@ -36,7 +37,8 @@ export default function Profile() {
     await logout();
     clearWatchlist();
     setCurrentUser(null);
-    router.replace('/(auth)/login');
+    // Back to the showroom as a guest — signing out is not leaving the app.
+    router.replace('/(tabs)/home');
   };
 
   /** Pick → upload → PATCH /users/me, then reflect the new photo everywhere. */
@@ -81,9 +83,44 @@ export default function Profile() {
     { id: 'services', label: t('profile.statServices'), value: '0', icon: 'construct' },
   ];
 
-  // No signed-in customer: `useSignedInUser` is redirecting to login, so
-  // render nothing rather than a screen shaped like someone's account.
-  if (!user) return null;
+  // A guest gets the way in, plus the settings that need no account.
+  if (!user) {
+    const themeLabel = t(
+      themeMode === 'light' ? 'profile.themeLight' : themeMode === 'dark' ? 'profile.themeDark' : 'profile.themeSystem',
+    );
+    return (
+      <SignInPrompt
+        icon="person"
+        heading={t('nav.profile')}
+        title={t('guest.tabs.profile.title')}
+        body={t('guest.tabs.profile.body')}
+      >
+        {/* Group carries its own side margins; cancel the prompt's padding. */}
+        <View style={{ marginHorizontal: -spacing.screenH }}>
+        <Group title={t('profile.groupPreferences')}>
+          <Row
+            icon="color-palette-outline"
+            label={t('profile.appearance')}
+            trailing={themeLabel}
+            onPress={() => router.push('/appearance')}
+          />
+          <Row
+            icon="language-outline"
+            label={t('profile.language')}
+            trailing={findLanguage(i18n.language).endonym}
+            onPress={() => router.push('/language')}
+          />
+          <Row
+            icon="help-circle-outline"
+            label={t('profile.helpCenter')}
+            onPress={() => router.push('/(tabs)/support')}
+            last
+          />
+        </Group>
+        </View>
+      </SignInPrompt>
+    );
+  }
   return (
     <View style={{ flex: 1, backgroundColor: 'transparent' }}>
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 120 }}>

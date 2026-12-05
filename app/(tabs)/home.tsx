@@ -141,9 +141,8 @@ export default function Home() {
     [],
   );
 
-  // No signed-in customer: `useSignedInUser` is redirecting to login, so
-  // render nothing rather than a screen shaped like someone's account.
-  if (!user) return null;
+  // Guests browse the same showroom; only the personal parts (greeting,
+  // notifications, the dashboard panel) are swapped for a way to sign in.
   return (
     <View style={{ flex: 1, backgroundColor: 'transparent' }}>
       <ScrollView
@@ -155,26 +154,47 @@ export default function Home() {
       >
         {/* Header */}
         <LinearGradient colors={t.gradients.hero} style={[styles.header, { paddingTop: insets.top + spacing.sm }]}>
-          <View style={styles.row}>
-            <Pressable
-              onPress={() => router.push('/(tabs)/profile')}
-              accessibilityRole="button"
-              accessibilityLabel={tr('home.openProfile')}
-              hitSlop={6}
-            >
-              <Avatar user={user} size={48} />
-            </Pressable>
-            <View style={{ flex: 1, marginLeft: 12 }}>
-              <Txt variant="bodySmall" tone="secondary">
-                {greeting()}
-              </Txt>
-              <Txt variant="titleLarge">{user.firstName}</Txt>
+          {user ? (
+            <View style={styles.row}>
+              <Pressable
+                onPress={() => router.push('/(tabs)/profile')}
+                accessibilityRole="button"
+                accessibilityLabel={tr('home.openProfile')}
+                hitSlop={6}
+              >
+                <Avatar user={user} size={48} />
+              </Pressable>
+              <View style={{ flex: 1, marginLeft: 12 }}>
+                <Txt variant="bodySmall" tone="secondary">
+                  {greeting()}
+                </Txt>
+                <Txt variant="titleLarge">{user.firstName}</Txt>
+              </View>
+              <Pressable onPress={() => router.push('/notifications')} style={[styles.iconBtn, { backgroundColor: t.colors.surfaceAlt }]}>
+                <Ionicons name="notifications-outline" size={22} color={t.colors.textPrimary} />
+                {unreadCount > 0 && <View style={[styles.badgeDot, { backgroundColor: solid(t.colors.accent) }]} />}
+              </Pressable>
             </View>
-            <Pressable onPress={() => router.push('/notifications')} style={[styles.iconBtn, { backgroundColor: t.colors.surfaceAlt }]}>
-              <Ionicons name="notifications-outline" size={22} color={t.colors.textPrimary} />
-              {unreadCount > 0 && <View style={[styles.badgeDot, { backgroundColor: solid(t.colors.accent) }]} />}
-            </Pressable>
-          </View>
+          ) : (
+            <View style={styles.row}>
+              <View style={{ flex: 1 }}>
+                <Txt variant="bodySmall" tone="secondary">
+                  {greeting()}
+                </Txt>
+                <Txt variant="titleLarge">{tr('guest.welcome')}</Txt>
+              </View>
+              <Pressable
+                onPress={() => router.push('/(auth)/login')}
+                accessibilityRole="button"
+                style={[styles.signInPill, { backgroundColor: solid(t.colors.accent) }]}
+              >
+                <Ionicons name="log-in-outline" size={18} color={t.colors.onAccent} />
+                <Txt variant="titleSmall" color={t.colors.onAccent} style={{ marginLeft: 6 }}>
+                  {tr('guest.signIn')}
+                </Txt>
+              </Pressable>
+            </View>
+          )}
 
           {/* Search */}
           <View
@@ -222,7 +242,7 @@ export default function Home() {
         </LinearGradient>
 
         {/* Personal at-a-glance: next appointment / service due + alerts */}
-        <DashboardPanel summary={summary} loading={summaryLoading} />
+        {user ? <DashboardPanel summary={summary} loading={summaryLoading} /> : null}
 
         {/* Categories */}
         <View>
@@ -418,6 +438,13 @@ const styles = StyleSheet.create({
     borderRadius: radius.md,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  signInPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    height: 42,
+    paddingHorizontal: 16,
+    borderRadius: radius.pill,
   },
   badgeDot: { position: 'absolute', top: 12, right: 12, width: 9, height: 9, borderRadius: 5 },
   search: {

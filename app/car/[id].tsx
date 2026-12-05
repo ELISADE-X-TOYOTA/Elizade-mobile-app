@@ -32,6 +32,7 @@ import { useVehicle } from '../../src/hooks/useVehicles';
 import { useNotifyMeStore } from '../../src/store/useNotifyMeStore';
 import { useStore } from '../../src/store/useStore';
 import { useWatchlistStore } from '../../src/store/useWatchlistStore';
+import { requireAccount } from '../../src/auth/guest';
 import { radius, spacing } from '../../src/theme/spacing';
 import { useTheme } from '../../src/theme/useTheme';
 import { mileage } from '../../src/utils/format';
@@ -219,7 +220,9 @@ export default function CarDetails() {
                 // `error` is a FillColor now and will not compile bare.
                 tint={isFav ? solid(t.colors.error) : undefined}
                 onPress={() => {
-                  toggleVehicle(v).catch(() => {});
+                  requireAccount('watchlist', () => {
+                    toggleVehicle(v).catch(() => {});
+                  });
                 }}
               />
             </View>
@@ -270,7 +273,11 @@ export default function CarDetails() {
               status={notifyStatus}
               loading={notifyLoading}
               error={notifyError}
-              onSubscribe={() => subscribeToNotifyMe(v.id).catch(() => {})}
+              onSubscribe={() =>
+                requireAccount('alerts', () => {
+                  subscribeToNotifyMe(v.id).catch(() => {});
+                })
+              }
               onUnsubscribe={() => unsubscribeFromNotifyMe(v.id).catch(() => {})}
             />
           )}
@@ -311,8 +318,16 @@ export default function CarDetails() {
           {/* Buying tools */}
           <Txt variant="titleLarge" style={{ marginTop: spacing.xl, marginBottom: spacing.md }}>{tr('shop.buyingTools')}</Txt>
           <View style={{ flexDirection: 'row', gap: 12 }}>
-            <ToolBtn icon="document-text" label={tr('shop.getQuote')} onPress={() => setQuoteOpen(true)} />
-            <ToolBtn icon="swap-horizontal" label={tr('shop.tradeIn')} onPress={() => router.push('/trade-in')} />
+            <ToolBtn
+              icon="document-text"
+              label={tr('shop.getQuote')}
+              onPress={() => requireAccount('quote', () => setQuoteOpen(true))}
+            />
+            <ToolBtn
+              icon="swap-horizontal"
+              label={tr('shop.tradeIn')}
+              onPress={() => requireAccount('tradeIn', () => router.push('/trade-in'))}
+            />
           </View>
 
           {/* Owner */}
@@ -401,7 +416,7 @@ export default function CarDetails() {
                 label={tr('shop.reserve')}
                 variant="outline"
                 disabled={reserveAction === 'blocked'}
-                onPress={() => setSale('reserve')}
+                onPress={() => requireAccount('reserve', () => setSale('reserve'))}
               />
             )}
           </View>
@@ -435,7 +450,9 @@ export default function CarDetails() {
                 label={tr('shop.testDrive')}
                 icon="car-sport"
                 disabled={salesActionsDisabled}
-                onPress={() => router.push(`/book-test-drive?vehicleId=${v.id}`)}
+                onPress={() =>
+                  requireAccount('testDrive', () => router.push(`/book-test-drive?vehicleId=${v.id}`))
+                }
               />
             )}
           </View>
